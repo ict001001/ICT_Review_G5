@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review Before the Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful, clear, classroom-friendly; short sentences for young learners
+   IDEA: a website map — the review behaves like the AI Explorers site students built
+   PICTURE: browser window showing Homepage linked to 4 pages, in the four skill colours
+   COLOUR and TYPE: school blue + globe gold, four skill colours; Baloo 2 + Nunito
+   LAYOUT: blue header band with logo, revision cards per skill, then quiz parts A–C and results */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f8fd,#0e1724);--card:light-dark(#fff,#172334);--ink:light-dark(#14243a,#e8eef7);--soft:light-dark(#516279,#a8b6c8);
+--blue:#1b5fae;--deep:light-dark(#123f78,#0b2a52);--gold:#f3b51b;--line:light-dark(#dbe4ef,#2a3a50);
+--s1:#e0573b;--s2:#1f8fd6;--s3:#2ea36b;--s4:#8a52c9;--ok:#1f9d55;--bad:#d93b3b;
+--okbg:light-dark(#e3f6eb,#143826);--badbg:light-dark(#fde7e7,#3d1a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+header{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.brand{display:flex;gap:16px;align-items:center;margin-bottom:22px}
+.brand img{width:84px;height:84px;border-radius:18px;background:#fff;padding:4px;flex:none}
+.brand b{display:block;font-size:19px}.brand span{opacity:.8;font-size:15px}
+header h1{font-size:clamp(40px,6vw,64px);color:#fff}
+header p{font-size:19px;opacity:.9;max-width:34em;margin:14px 0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:800 17px Nunito,sans-serif;cursor:pointer;text-decoration:none;background:var(--gold);color:#1a1300}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor;margin-left:8px}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible,.slot:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.map{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;align-items:center;padding:8px max(5vw,16px);overflow-x:auto}
+nav a{flex:none;padding:8px 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:800;font-size:15px}
+nav a:hover{background:var(--bg)}
+.score{margin-left:auto;flex:none;background:var(--blue);color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px;white-space:nowrap}
+.lead{color:var(--soft);margin:8px 0 24px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
+.card{background:var(--card);border-radius:20px;padding:22px;border:1px solid var(--line)}
+.tag{display:inline-block;color:#fff;border-radius:8px;padding:2px 10px;font-weight:800;font-size:14px;margin-bottom:8px}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:14px}
+.word{border-radius:14px;padding:12px 14px;background:var(--bg)}
+.word b{font-family:"Baloo 2",sans-serif;font-size:20px;color:var(--s1)}
+.word i{display:block;color:var(--soft);font-size:15px;margin-top:4px}
+ol.steps{margin:12px 0 0;padding-left:1.3em}ol.steps li{margin:6px 0}
+.tip{margin-top:14px;border-radius:12px;padding:10px 14px;background:light-dark(#fff6dc,#33290c);font-size:15.5px}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:12px}
+.pages div{border-left:5px solid var(--s3);background:var(--bg);border-radius:10px;padding:8px 12px;font-size:15.5px}
+.pages b{display:block}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+.q .n{font-weight:800;color:var(--blue);font-size:15px}
+.q p{margin:2px 0 12px;font-weight:700;font-size:18.5px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.opt{min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 17px Nunito,sans-serif;text-align:left;padding:10px 14px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;font-weight:800;min-height:1px}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.tf .opts{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px}
+.match{user-select:none;-webkit-user-select:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:20px}
+.bank{display:flex;flex-wrap:wrap;gap:10px;min-height:64px;padding:10px;border:2px dashed var(--line);border-radius:14px;margin:12px 0 16px}
+.bank.empty::after{content:"All words placed – press Check!";color:var(--soft);align-self:center;padding:0 6px}
+.chip{touch-action:none;user-select:none;cursor:grab;background:var(--blue);color:#fff;border-radius:12px;padding:10px 16px;font-weight:800;min-height:46px;display:inline-flex;align-items:center}
+.chip.sel{background:var(--gold);color:#1a1300;box-shadow:0 0 0 3px var(--blue)}
+.chip.fly{position:fixed;z-index:50;pointer-events:none;box-shadow:0 10px 24px rgba(0,0,0,.3);transform:rotate(-3deg)}
+.chip.lock{background:var(--ok);cursor:default}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;align-items:center}
+.slot{min-height:54px;border-radius:14px;border:2px dashed var(--blue);background:var(--bg);display:flex;align-items:center;padding:4px;cursor:pointer}
+.slot.hot{background:light-dark(#e2eefc,#1d3352)}.slot.ok{border:2px solid var(--ok);background:var(--okbg)}.slot.bad{border:2px solid var(--bad);background:var(--badbg)}
+.row .def{font-weight:700}
+.result{text-align:center;background:var(--deep);color:#fff}
+.big{font-family:"Baloo 2",sans-serif;font-size:clamp(64px,12vw,120px);line-height:1;color:var(--gold)}
+@media(max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr)}.map{max-width:460px}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:6px}.btn.ghost{margin:10px 0 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div>
+    <div class="brand"><img src="data:image/jpeg;base64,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" alt="Al-Rowad International Schools logo"><div><b>Al-Rowad International Schools</b><span>Digital skills • Google Sites</span></div></div>
+    <h1>Review Before the Quiz</h1>
+    <p>Let's Build a Website! Read the four skills, then try 30 easy questions. You can do it!</p>
+    <a class="btn" href="#revise">Start revising</a><a class="btn ghost" href="#partA">Go to questions</a>
+  </div>
+  <svg class="map" viewBox="0 0 480 340" role="img" aria-label="Map of the AI Explorers website: a homepage linked to four pages">
+    <rect x="10" y="10" width="460" height="320" rx="20" fill="#fff"/>
+    <rect x="10" y="10" width="460" height="44" rx="20" fill="#e8eef6"/><rect x="10" y="34" width="460" height="20" fill="#e8eef6"/>
+    <circle cx="38" cy="32" r="7" fill="#e0573b"/><circle cx="60" cy="32" r="7" fill="#f3b51b"/><circle cx="82" cy="32" r="7" fill="#2ea36b"/>
+    <rect x="104" y="20" width="250" height="24" rx="12" fill="#fff"/><text x="118" y="37" font-family="Nunito,sans-serif" font-size="14" fill="#516279">sites.google.com/ai-explorers</text>
+    <rect x="30" y="68" width="420" height="246" rx="14" fill="none" stroke="#1b5fae" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <text x="44" y="92" font-family="Baloo 2,sans-serif" font-weight="800" font-size="16" fill="#1b5fae">WEBSITE: AI Explorers</text>
+    <rect x="160" y="104" width="160" height="56" rx="12" fill="#1b5fae"/><text x="240" y="139" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="20" fill="#fff">Homepage</text>
+    <g stroke="#f3b51b" stroke-width="4" fill="none" stroke-linecap="round"><path d="M200 160 L92 222"/><path d="M226 160 L188 222"/><path d="M254 160 L292 222"/><path d="M280 160 L388 222"/></g>
+    <g font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#fff" text-anchor="middle">
+      <rect x="44" y="226" width="96" height="66" rx="10" fill="#e0573b"/><text x="92" y="255">Intro</text><text x="92" y="272">to AI</text>
+      <rect x="148" y="226" width="86" height="66" rx="10" fill="#1f8fd6"/><text x="191" y="255">Examples</text><text x="191" y="272">of AI</text>
+      <rect x="246" y="226" width="86" height="66" rx="10" fill="#2ea36b"/><text x="289" y="255">AI</text><text x="289" y="272">Ethics</text>
+      <rect x="340" y="226" width="96" height="66" rx="10" fill="#8a52c9"/><text x="388" y="264">Technology</text>
+    </g>
+    <text x="350" y="186" font-family="Nunito,sans-serif" font-weight="800" font-size="13" fill="#b07d00">links</text>
+  </svg>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#revise">Revision</a><a href="#partA">A · Choose</a><a href="#partB">B · True or false</a><a href="#partC">C · Match</a><a href="#results">Results</a>
+  <span class="score" id="score">Score 0 / 30</span>
+</div></nav>
+
+<section class="band" id="revise"><div class="wrap">
+  <h2>Revision: the 4 skills</h2>
+  <p class="lead">Read each card carefully. Every answer in the quiz is on this page.</p>
+  <div class="grid">
+    <div class="card"><span class="tag" style="background:var(--s1)">Skill 1</span><h3>Web words</h3>
+      <div class="words">
+        <div class="word"><b>Webpage</b><br>One page on the internet. It can have words, pictures and videos.<i>Like one page in a book.</i></div>
+        <div class="word"><b>Website</b><br>A group of webpages that belong together, under one name.<i>Like a whole book.</i></div>
+        <div class="word"><b>Link</b><br>A word, picture or button you click to jump to another page.<i>Like a magic door.</i></div>
+        <div class="word"><b>Homepage</b><br>The first page you see when you open a website.<i>Like the front door of a house.</i></div>
+      </div>
+      <div class="tip">On a link, the mouse pointer changes to a hand.</div>
+    </div>
+    <div class="card"><span class="tag" style="background:var(--s2)">Skill 2</span><h3>Start your Google Site</h3>
+      <ol class="steps">
+        <li>Open the browser (Google Chrome) and type <b>sites.google.com</b>.</li>
+        <li>Sign in with your <b>school email</b> and password.</li>
+        <li>Click <b>Blank site</b> – the big colourful <b>+</b>. Name it <b>AI Explorers</b>.</li>
+        <li>Click the <b>Themes</b> tab. A <b>theme</b> chooses the colours, fonts and layout.</li>
+        <li>Pick a <b>colour</b> (blue, like our school logo) and a <b>font style</b>. Add the school <b>logo</b>: Add logo → Upload.</li>
+        <li>Write the title: <b>Welcome to AI Explorers!</b> Use <b>Insert → Text box</b> for more text.</li>
+      </ol>
+      <div class="tip">Google Sites saves by itself – no Save button. Never share your password.</div>
+    </div>
+    <div class="card"><span class="tag" style="background:var(--s3)">Skill 3</span><h3>Pages and pictures</h3>
+      <ol class="steps">
+        <li>Add a page: <b>Pages</b> tab → round <b>+</b> button → type the name → <b>Done</b>.</li>
+        <li>Add a picture: <b>Insert → Images → Select → Google Images → Insert</b>.</li>
+        <li>Drag the corners to resize. Click the <b>anchor</b> to keep the picture in place.</li>
+      </ol>
+      <div class="pages">
+        <div><b>Intro to AI</b>What AI is: computers doing tasks that need human intelligence.</div>
+        <div style="border-color:var(--s2)"><b>Examples of AI</b>Siri, Alexa, Google Maps, Netflix and YouTube suggestions.</div>
+        <div style="border-color:var(--s1)"><b>AI Ethics</b>Deepfakes, privacy, equity and trust.</div>
+        <div style="border-color:var(--s4)"><b>Technology</b>VR, drones, robots and self-driving cars.</div>
+      </div>
+      <div class="tip">Every page needs a title, some text and at least 2 pictures. Use kind, school-friendly pictures – never photos of you or your friends.</div>
+    </div>
+    <div class="card"><span class="tag" style="background:var(--s4)">Skill 4</span><h3>Publish your website</h3>
+      <ol class="steps">
+        <li><b>Preview</b> (the eye button) shows your site like a visitor sees it – on a phone, tablet and computer.</li>
+        <li>Click the purple <b>Publish</b> button and type a web address, like <b>ai-explorers-sara</b>.</li>
+        <li>A <b>green tick</b> means the name is free. Click <b>Publish</b> – your site is live!</li>
+        <li>Click the arrow next to Publish → <b>Copy published site link</b> → paste it in <b>Google Classroom</b>.</li>
+      </ol>
+      <div class="tip">Web address: small letters and dashes (-), no spaces. Changed something? Click Publish again.</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="partA" style="padding-top:0"><div class="wrap">
+  <h2>Part A · Choose the right answer</h2><p class="lead">Questions 1–10. Click one answer.</p><div id="mcq"></div>
+</div></section>
+<section class="band" id="partB" style="padding-top:0"><div class="wrap">
+  <h2>Part B · True or false</h2><p class="lead">Questions 11–18. Is it true or false?</p><div id="tf"></div>
+</div></section>
+<section class="band" id="partC" style="padding-top:0"><div class="wrap">
+  <h2>Part C · Drag and match</h2><p class="lead">Questions 19–30. Drag each blue word to its meaning. On a tablet you can also tap a word, then tap a box. Then press Check.</p><div id="mt"></div>
+</div></section>
+
+<section class="band result" id="results"><div class="wrap">
+  <h2 style="color:#fff">Your score</h2>
+  <div class="big" id="final">0 / 30</div>
+  <p id="msg" style="font-size:20px;margin:10px 0 22px">Answer the questions above to see your score.</p>
+  <button class="btn" id="reset" type="button">Try again</button>
+</div></section>
+
+<script>
+{
+const MCQ=[
+ ["A webpage is…",["One page on the internet","A computer mouse","A keyboard"],0],
+ ["A group of webpages under one name is called a…",["Link","Website","Picture"],1],
+ ["Which address do you type to open Google Sites?",["youtube.com","sites.google.com","maps.google.com"],1],
+ ["To start a new site, you click…",["Blank site (the big colourful +)","Delete","Print"],0],
+ ["A theme chooses the…",["Password","Colours, fonts and layout","Email address"],1],
+ ["To add a new page, you open the Pages tab and click…",["The round + button","The X button","The Undo button"],0],
+ ["To add a picture, you click Insert, then…",["Text box","Images","Pages"],1],
+ ["Which button shows your site the way a visitor sees it?",["Preview (the eye)","Undo","Themes"],0],
+ ["Which one is an example of AI?",["A pencil","A voice assistant like Siri","A chair"],1],
+ ["To share your website with your teacher, you copy the…",["Published site link","Password","Theme"],0]];
+const TF=[
+ ["A website is made of many webpages.",true],
+ ["You must click a Save button in Google Sites.",false],
+ ["You should share your password with your friends.",false],
+ ["A link can be a word, a picture or a button.",true],
+ ["We use Google Sites to build a website.",true],
+ ["The homepage is the last page of a website.",false],
+ ["A web address can have spaces in it.",false],
+ ["After you change your site, click Publish again so everyone sees the new version.",true]];
+const MT=[
+ ["Web words",[["Webpage","One single page on the internet"],["Website","A group of pages that belong together"],["Link","Click it to jump to another page"],["Homepage","The first page you see on a website"]]],
+ ["Google Sites buttons",[["Themes","Choose colours, fonts and layout"],["Pages tab","Add new pages to your site"],["Preview","See your site like a visitor"],["Publish","Put your site live on the internet"]]],
+ ["Easy words",[["Browser","Google Chrome – we use it to open websites"],["Password","A secret word – never share it"],["Logo","Our school sign at the top of the site"],["Green tick","The web address name is free"]]]];
+const $=s=>document.querySelector(s);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let pts={};
+const total=30;
+function upd(){const n=Object.values(pts).reduce((a,b)=>a+b,0);$('#score').textContent='Score '+n+' / '+total;$('#final').textContent=n+' / '+total;
+ const done=document.querySelectorAll('.q.done').length+document.querySelectorAll('.slot.ok').length;
+ $('#msg').textContent=done<total?'Keep going! '+(total-done)+' questions left.':n>=27?'Excellent! You are ready for the quiz!':n>=20?'Great work! Read the revision once more and you will be ready.':'Good try! Read the revision cards again, then press Try again.'}
+function choice(box,q,i,opts,correct,feedTxt){
+ box.insertAdjacentHTML('beforeend',`<div class="q" id="q${i}"><div class="n">Question ${i}</div><p>${q}</p><div class="opts">${opts.map((o,k)=>`<button class="opt" type="button" data-k="${k}">${o}</button>`).join('')}</div><div class="fb"></div></div>`);
+ const el=$('#q'+i);
+ el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;el.classList.add('done');
+  el.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.k===correct)x.classList.add('ok')});
+  const fb=el.querySelector('.fb');
+  if(k===correct){pts['q'+i]=1;fb.className='fb ok';fb.textContent='Correct! Well done.'}
+  else{b.classList.add('bad');pts['q'+i]=0;fb.className='fb bad';fb.textContent='Not quite. The answer is: '+feedTxt}
+  upd()});
+}
+function build(){
+ pts={};$('#mcq').innerHTML='';$('#tf').innerHTML='';$('#mt').innerHTML='';
+ MCQ.forEach((q,i)=>choice($('#mcq'),q[0],i+1,q[1],q[2],q[1][q[2]]));
+ TF.forEach((q,i)=>{choice($('#tf'),q[0],i+11,['True','False'],q[1]?0:1,q[1]?'True':'False');$('#q'+(i+11)).classList.add('tf')});
+ let n=19;
+ MT.forEach((set,s)=>{
+  const rows=set[1].map((p,k)=>`<div class="row"><div class="def"><span class="n" style="color:var(--blue)">Q${n+k}</span> ${p[1]}</div><div class="slot" tabindex="0" data-ans="${k}"></div></div>`).join('');
+  $('#mt').insertAdjacentHTML('beforeend',`<div class="match" id="m${s}"><h3>${set[0]}</h3><div class="bank">${shuf(set[1].map((p,k)=>`<span class="chip" tabindex="0" data-k="${k}">${p[0]}</span>`)).join('')}</div><div class="rows">${rows}</div><div style="margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn chk" type="button">Check</button><span class="fb"></span></div></div>`);
+  n+=4;
+  const m=$('#m'+s);
+  m.querySelector('.chk').onclick=()=>{let ok=0;
+   m.querySelectorAll('.slot').forEach((sl,k)=>{const c=sl.querySelector('.chip');sl.classList.remove('ok','bad');
+    if(!c){sl.classList.add('bad');return}
+    if(c.dataset.k===sl.dataset.ans){sl.classList.add('ok');c.classList.add('lock');ok++;pts['m'+s+'_'+k]=1}
+    else{sl.classList.add('bad');pts['m'+s+'_'+k]=0;m.querySelector('.bank').appendChild(c)}});
+   const fb=m.querySelector('.fb');
+   fb.className='fb '+(ok===4?'ok':'bad');fb.textContent=ok===4?'All 4 correct! Super!':ok+' of 4 correct. Wrong words went back – try them again!';
+   bankState(m);upd()};
+ });
+ upd();
+}
+function bankState(m){const b=m.querySelector('.bank');b.classList.toggle('empty',!b.querySelector('.chip'))}
+function place(chip,target){
+ const m=chip.closest('.match');if(!target||target.closest('.match')!==m)return;
+ if(target.classList.contains('slot')){if(target.classList.contains('ok'))return;const old=target.querySelector('.chip');if(old&&old!==chip)m.querySelector('.bank').appendChild(old);target.classList.remove('bad');target.appendChild(chip)}
+ else if(target.closest('.bank'))m.querySelector('.bank').appendChild(chip);
+ bankState(m);
+}
+let sel=null,drag=null;
+function clearSel(){if(sel)sel.classList.remove('sel');sel=null}
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('.chip');if(!c||c.classList.contains('lock'))return;
+ drag={c,x:e.clientX,y:e.clientY,fly:null};e.preventDefault()});
+document.addEventListener('pointermove',e=>{if(!drag)return;
+ if(!drag.fly&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){clearSel();drag.fly=drag.c.cloneNode(true);drag.fly.classList.add('fly');document.body.appendChild(drag.fly);drag.c.style.opacity='.35'}
+ if(drag.fly){drag.fly.style.left=(e.clientX-40)+'px';drag.fly.style.top=(e.clientY-24)+'px';
+  document.querySelectorAll('.slot.hot').forEach(s=>s.classList.remove('hot'));
+  const t=document.elementFromPoint(e.clientX,e.clientY);const sl=t&&t.closest('.slot');if(sl)sl.classList.add('hot')}});
+document.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;
+ document.querySelectorAll('.slot.hot').forEach(s=>s.classList.remove('hot'));
+ if(d.fly){d.fly.remove();d.c.style.opacity='';const t=document.elementFromPoint(e.clientX,e.clientY);if(t)place(d.c,t.closest('.slot')||t.closest('.bank'))}
+ else{if(sel===d.c)clearSel();else{clearSel();sel=d.c;sel.classList.add('sel')}}});
+document.addEventListener('pointercancel',()=>{if(drag&&drag.fly){drag.fly.remove();drag.c.style.opacity=''}drag=null});
+document.addEventListener('click',e=>{const t=e.target.closest('.slot,.bank');if(!sel||!t||e.target.closest('.chip'))return;place(sel,t);clearSel()});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const c=e.target.closest('.chip');const s=e.target.closest('.slot');
+ if(c&&!c.classList.contains('lock')){e.preventDefault();if(sel===c)clearSel();else{clearSel();sel=c;c.classList.add('sel')}}
+ else if(s&&sel){e.preventDefault();place(sel,s);clearSel()}});
+$('#reset').onclick=()=>{build();location.hash='';document.getElementById('revise').scrollIntoView()};
+build();
+}
+</script>
+</body>
+</html>
